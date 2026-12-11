@@ -54,7 +54,7 @@ obter_url_wine() {
           grep -o "https://github.com/Kron4ek/Wine-Builds/releases/download/.*/wine-.*-amd64-wow64.tar.xz" | head -n1)
 
     if [ -z "$url" ]; then
-        aviso "API do GitHub indisponível — usando versão estável fixa"
+        aviso "API do GitHub indisponível — usando versão estável fixa" >&2
         echo "$WINE_URL_STABLE"
         return 0
     fi
